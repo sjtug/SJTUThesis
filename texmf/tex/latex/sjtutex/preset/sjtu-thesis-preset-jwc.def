@@ -16,8 +16,11 @@
   {2026-03-02}{v20251010}
   {Thesis document preset for Shanghai Jiao Tong University (JWC)}
 \file_input:n { sjtu-thesis-preset-base.def }
-\__sjtu_conditional_const:nn { main_lang_zh }
-  { \str_if_eq_p:Vn \g__sjtu_lang_tl { zh } }
+\cs_if_exist:NF \__sjtu_if_main_lang_zh_p:
+  {
+    \__sjtu_conditional_const:nn { main_lang_zh }
+      { \str_if_eq_p:Vn \g__sjtu_lang_tl { zh } }
+  }
 \SetInfoEntry { zh }
   {
     department = { 学院     } ,
