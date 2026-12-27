@@ -36,7 +36,7 @@ If you want to use other online LaTeX editors (such as [SJTU Overleaf](https://l
 
 ## Usage
 
-If you are not familiar with the LaTeX compilation process, please follow the instructions below to compile the document.
+Run `latexmk -xelatex main.tex` in the template directory to build `main.pdf`. `latexmk` runs Biber and repeats XeLaTeX as needed. A single run of `xelatex main.tex` can produce a PDF with citation keys in place of citation numbers and no bibliography.
 
 ### Compile with Editors
 
@@ -73,6 +73,18 @@ We also provided a batch script `Compile.bat` for Windows users. You can double-
 ```
 
 For more information about the implementation and usage of the template, please refer to the document [`sjtutex.pdf`](https://mirrors.ctan.org/macros/latex/contrib/sjtutex/sjtutex.pdf).
+
+### If Fandol is missing
+
+If compilation stops with `The font "FandolSong-Regular" cannot be found`, you can use [Yinshui](https://ctan.org/pkg/yinshui) instead. You need the `yinshui` fonts and a version of CTeX that supports this font set.
+In `main.tex`, keep your existing degree and language options, set `cjk-font=none`, and load the fonts with `\ctexset`. This example uses the default master's thesis settings.
+
+```latex
+\documentclass[type=master,cjk-font=none]{sjtuthesis}
+\ctexset{fontset=yinshui}
+```
+
+Changing fonts can affect line and page breaks. Check the resulting PDF against your department's requirements.
 
 ## Feedback
 

@@ -41,7 +41,7 @@ git clone https://mirror.sjtu.edu.cn/git/SJTUThesis.git/
 
 ## 模板使用
 
-如果你不熟悉 LaTeX 的编译流程，请参考以下说明编译文档。
+在模板目录下运行 `latexmk -xelatex main.tex` 即可生成 `main.pdf`。`latexmk` 会自动调用 Biber，并按需多次运行 XeLaTeX。若只运行一次 `xelatex main.tex`，PDF 中可能仍显示引用键，文末也可能缺少参考文献。
 
 ### 使用编辑器
 
@@ -78,6 +78,18 @@ make wordcount                # 论文字数统计
 ```
 
 更多关于模板的实现细节以及使用信息，请查看使用文档 [`sjtutex.pdf`](https://mirrors.ctan.org/macros/latex/contrib/sjtutex/sjtutex.pdf)。
+
+### 缺少 Fandol 字体时
+
+如果编译因 `The font "FandolSong-Regular" cannot be found` 中断，可以改用 [饮水字体](https://ctan.org/pkg/yinshui)。这需要安装 `yinshui` 字体包和支持该字体集的 CTeX。
+在 `main.tex` 中保留原有的学位、语言等选项，将 `cjk-font` 设为 `none`，再用 `\ctexset` 加载字体。下面以默认的硕士论文为例。
+
+```latex
+\documentclass[type=master,cjk-font=none]{sjtuthesis}
+\ctexset{fontset=yinshui}
+```
+
+更换字体可能影响换行和分页，请按院系要求检查生成的 PDF。
 
 ## 反馈与贡献
 
