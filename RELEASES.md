@@ -6,7 +6,9 @@
 
 ## [Unreleased]
 
+### Fixed
 
+- 修复文件路径包含 `total` 时 `Compile.bat wordcount` 和 `make wordcount` 的字数统计异常（[讨论 #1106](https://github.com/sjtug/SJTUThesis/discussions/1106)）。
 
 ## [v2.3.1] - 2026-03-12
 
