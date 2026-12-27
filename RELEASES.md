@@ -8,7 +8,7 @@
 
 ### Fixed
 
-- 修复文件路径包含 `total` 时 `Compile.bat wordcount` 和 `make wordcount` 的字数统计异常（[讨论 #1106](https://github.com/sjtug/SJTUThesis/discussions/1106)）。
+- 修复字数统计误计入 `setup.tex` 以及文件路径包含 `total` 时统计结果异常的问题（[#1146](https://github.com/sjtug/SJTUThesis/pull/1146)）。
 
 ## [v2.3.1] - 2026-03-12
 
