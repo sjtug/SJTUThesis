@@ -81,8 +81,15 @@ make wordcount                # 论文字数统计
 
 ### 缺少 Fandol 字体时
 
-如果编译因 `The font "FandolSong-Regular" cannot be found` 中断，可以改用 [饮水字体](https://ctan.org/pkg/yinshui)。这需要安装 `yinshui` 字体包和支持该字体集的 CTeX。
-在 `main.tex` 中保留原有的学位、语言等选项，将 `cjk-font` 设为 `none`，再用 `\ctexset` 加载字体。下面以默认的硕士论文为例。
+如果编译时提示 `The font "FandolSong-Regular" cannot be found`，可以改用[饮水字体](https://ctan.org/pkg/yinshui)。安装 `yinshui` 字体包后，按 SJTUTeX 版本选择以下一种写法。下面以硕士论文为例，修改 `main.tex` 时请保留原有的学位、语言等选项。
+
+**支持 `cjk-font=yinshui` 的 SJTUTeX 版本**在 Linux 上默认使用饮水字体。如果指定了 `cjk-font=fandol`，删除该选项即可恢复默认设置。各平台也可以直接在 `\documentclass` 中指定饮水字体。
+
+```latex
+\documentclass[type=master,cjk-font=yinshui]{sjtuthesis}
+```
+
+**SJTUTeX v2.3.1 等尚不支持该选项的版本**需要借助 CTeX 2.6.7 或更高版本。将 `cjk-font` 设为 `none`，再用 `\ctexset` 加载饮水字体。
 
 ```latex
 \documentclass[type=master,cjk-font=none]{sjtuthesis}

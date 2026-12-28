@@ -76,8 +76,15 @@ For more information about the implementation and usage of the template, please 
 
 ### If Fandol is missing
 
-If compilation stops with `The font "FandolSong-Regular" cannot be found`, you can use [Yinshui](https://ctan.org/pkg/yinshui) instead. You need the `yinshui` fonts and a version of CTeX that supports this font set.
-In `main.tex`, keep your existing degree and language options, set `cjk-font=none`, and load the fonts with `\ctexset`. This example uses the default master's thesis settings.
+If compilation stops with `The font "FandolSong-Regular" cannot be found`, you can switch to [Yinshui](https://ctan.org/pkg/yinshui). Install the `yinshui` font package and choose one of the following examples for your version of SJTUTeX. Both examples use a master's thesis. Keep your existing degree and language options when editing `main.tex`.
+
+**Versions of SJTUTeX that support `cjk-font=yinshui`** use Yinshui by default on Linux. If you set `cjk-font=fandol`, remove it to restore the default. On any platform, you can also select Yinshui explicitly in `\documentclass`.
+
+```latex
+\documentclass[type=master,cjk-font=yinshui]{sjtuthesis}
+```
+
+**For SJTUTeX versions without this option, such as v2.3.1**, use CTeX 2.6.7 or later to load Yinshui instead. Set `cjk-font=none` and select the font set with `\ctexset`.
 
 ```latex
 \documentclass[type=master,cjk-font=none]{sjtuthesis}
