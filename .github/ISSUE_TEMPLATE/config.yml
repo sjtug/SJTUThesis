@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 使用问题
+  - name: 使用问题 / Usage questions
     url: https://github.com/sjtug/SJTUThesis/discussions/
-    about: 请使用 GitHub Discussion 的“提问”分区讨论使用上的问题。提问前请阅读“Q&A必读”。
+    about: 请先阅读置顶的“Q&A 必读”，再到讨论区的“提问”分区提问。 Read the pinned “Q&A 必读” post, then ask in the “提问” category on GitHub Discussions.
