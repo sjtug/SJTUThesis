@@ -6,7 +6,9 @@
 
 ## [Unreleased]
 
+### Fixed
 
+- 修复字数统计误计入 `setup.tex` 以及文件路径包含 `total` 时统计结果异常的问题（[#1146](https://github.com/sjtug/SJTUThesis/pull/1146)）。
 
 ## [v2.3.1] - 2026-03-12
 

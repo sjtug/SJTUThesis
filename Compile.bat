@@ -74,36 +74,19 @@ goto :EOF
 goto :EOF
 
 :wordcount
-	set found=0
-	setlocal enabledelayedexpansion
-
+	rem TeXcount's {1} counts body text only.
 	findstr /R /C:"\\documentclass\[[^\[]*lang *= *en" %THESIS%.tex > nul
 	if %errorlevel% equ 0 (
-		for /f "delims=" %%i in ('texcount %THESIS%.tex -inc -char-only  2^>nul') do (
-			if !found! equ 1 (
-				echo %ESC%[33m英文字符数			:%ESC%[36m!%%i!%ESC%[0m
-				goto :total
-			)
-			echo %%i | findstr "total" > nul && set found=1
+		for /f %%i in ('texcount %THESIS%.tex -inc -char-only -total -q "-template={1}" 2^>nul') do (
+			echo %ESC%[33m英文字符数			:%ESC%[36m %%i%ESC%[0m
 		)
 	) else (
-		for /f "delims=" %%i in ('texcount %THESIS%.tex -inc -ch-only  2^>nul') do (
-			if !found! equ 1 (
-				echo %ESC%[33m纯中文字数			:%ESC%[36m!%%i!%ESC%[0m
-				goto :total
-			)
-			echo %%i | findstr "total" > nul && set found=1
+		for /f %%i in ('texcount %THESIS%.tex -inc -ch-only -total -q "-template={1}" 2^>nul') do (
+			echo %ESC%[33m纯中文字数			:%ESC%[36m %%i%ESC%[0m
 		)
 	)
-
-:total
-	set found=0
-	for /f "delims=" %%i in ('texcount %THESIS%.tex -inc -chinese 2^>nul') do (
-		if !found! equ 1 (
-			echo %ESC%[33m总字数（英文单词 + 中文字）	:%ESC%[36m!%%i!%ESC%[0m
-			goto :EOF
-		)
-		echo %%i | findstr "total" > nul && set found=1
+	for /f %%i in ('texcount %THESIS%.tex -inc -chinese -total -q "-template={1}" 2^>nul') do (
+		echo %ESC%[33m总字数（英文单词 + 中文字）	:%ESC%[36m %%i%ESC%[0m
 	)
 goto :EOF
 
