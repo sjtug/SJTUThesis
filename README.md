@@ -79,25 +79,6 @@ make wordcount                # 论文字数统计
 
 更多关于模板的实现细节以及使用信息，请查看使用文档 [`sjtutex.pdf`](https://mirrors.ctan.org/macros/latex/contrib/sjtutex/sjtutex.pdf)。
 
-### 缺少 Fandol 字体时
-
-如果编译时提示 `The font "FandolSong-Regular" cannot be found`，可以改用[饮水字体](https://ctan.org/pkg/yinshui)。安装 `yinshui` 字体包后，按 SJTUTeX 版本选择以下一种写法。下面以硕士论文为例，修改 `main.tex` 时请保留原有的学位、语言等选项。
-
-**支持 `cjk-font=yinshui` 的 SJTUTeX 版本**在 Linux 上默认使用饮水字体。如果指定了 `cjk-font=fandol`，删除该选项即可恢复默认设置。各平台也可以直接在 `\documentclass` 中指定饮水字体。
-
-```latex
-\documentclass[type=master,cjk-font=yinshui]{sjtuthesis}
-```
-
-**SJTUTeX v2.3.1 等尚不支持该选项的版本**需要借助 CTeX 2.6.7 或更高版本。将 `cjk-font` 设为 `none`，再用 `\ctexset` 加载饮水字体。
-
-```latex
-\documentclass[type=master,cjk-font=none]{sjtuthesis}
-\ctexset{fontset=yinshui}
-```
-
-更换字体可能影响换行和分页，请按院系要求检查生成的 PDF。
-
 ## 反馈与贡献
 
 本模版是由诸多感兴趣的同学一起维护的开源项目，我们非常欢迎问题反馈和新的贡献者！

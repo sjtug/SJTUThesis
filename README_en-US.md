@@ -74,25 +74,6 @@ We also provided a batch script `Compile.bat` for Windows users. You can double-
 
 For more information about the implementation and usage of the template, please refer to the document [`sjtutex.pdf`](https://mirrors.ctan.org/macros/latex/contrib/sjtutex/sjtutex.pdf).
 
-### If Fandol is missing
-
-If compilation stops with `The font "FandolSong-Regular" cannot be found`, you can switch to [Yinshui](https://ctan.org/pkg/yinshui). Install the `yinshui` font package and choose one of the following examples for your version of SJTUTeX. Both examples use a master's thesis. Keep your existing degree and language options when editing `main.tex`.
-
-**Versions of SJTUTeX that support `cjk-font=yinshui`** use Yinshui by default on Linux. If you set `cjk-font=fandol`, remove it to restore the default. On any platform, you can also select Yinshui explicitly in `\documentclass`.
-
-```latex
-\documentclass[type=master,cjk-font=yinshui]{sjtuthesis}
-```
-
-**For SJTUTeX versions without this option, such as v2.3.1**, use CTeX 2.6.7 or later to load Yinshui instead. Set `cjk-font=none` and select the font set with `\ctexset`.
-
-```latex
-\documentclass[type=master,cjk-font=none]{sjtuthesis}
-\ctexset{fontset=yinshui}
-```
-
-Changing fonts can affect line and page breaks. Check the resulting PDF against your department's requirements.
-
 ## Feedback
 
 We are hearing from:
