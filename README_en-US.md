@@ -36,7 +36,7 @@ If you want to use other online LaTeX editors (such as [SJTU Overleaf](https://l
 
 ## Usage
 
-Run `latexmk -xelatex main.tex` in the template directory to build `main.pdf`. `latexmk` runs Biber and repeats XeLaTeX as needed. A single run of `xelatex main.tex` can produce a PDF with citation keys in place of citation numbers and no bibliography.
+If you are not familiar with the LaTeX compilation process, please follow the instructions below to compile the document.
 
 ### Compile with Editors
 
@@ -71,6 +71,12 @@ We also provided a batch script `Compile.bat` for Windows users. You can double-
 .\Compile.bat cleanall        # remove everything produced by make all
 .\Compile.bat wordcount       # count the words of the thesis
 ```
+
+#### Compile Directly with latexmk (Advanced)
+
+Both `make all` and `Compile.bat` use `latexmk`. You can also run `latexmk -xelatex main.tex` directly in the template directory to build `main.pdf`.
+
+Running `xelatex main.tex` just once may leave citation keys in the text and omit the bibliography. `latexmk` runs Biber and repeats XeLaTeX as needed.
 
 For more information about the implementation and usage of the template, please refer to the document [`sjtutex.pdf`](https://mirrors.ctan.org/macros/latex/contrib/sjtutex/sjtutex.pdf).
 
