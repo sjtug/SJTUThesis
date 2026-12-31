@@ -77,6 +77,12 @@ make wordcount                # 论文字数统计
 .\Compile.bat wordcount       # 论文字数统计
 ```
 
+#### 直接使用 latexmk（进阶）
+
+`make all` 和 `Compile.bat` 都会调用 `latexmk`。你也可以在模板目录下直接运行 `latexmk -xelatex main.tex` 生成 `main.pdf`。
+
+如果只运行一次 `xelatex main.tex`，正文中可能仍显示引用键，文末也可能缺少参考文献。`latexmk` 会自动调用 Biber，并按需多次运行 XeLaTeX。
+
 更多关于模板的实现细节以及使用信息，请查看使用文档 [`sjtutex.pdf`](https://mirrors.ctan.org/macros/latex/contrib/sjtutex/sjtutex.pdf)。
 
 ## 反馈与贡献

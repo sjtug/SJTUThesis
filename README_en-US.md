@@ -72,6 +72,12 @@ We also provided a batch script `Compile.bat` for Windows users. You can double-
 .\Compile.bat wordcount       # count the words of the thesis
 ```
 
+#### Compile Directly with latexmk (Advanced)
+
+Both `make all` and `Compile.bat` use `latexmk`. You can also run `latexmk -xelatex main.tex` directly in the template directory to build `main.pdf`.
+
+Running `xelatex main.tex` just once may leave citation keys in the text and omit the bibliography. `latexmk` runs Biber and repeats XeLaTeX as needed.
+
 For more information about the implementation and usage of the template, please refer to the document [`sjtutex.pdf`](https://mirrors.ctan.org/macros/latex/contrib/sjtutex/sjtutex.pdf).
 
 ## Feedback
